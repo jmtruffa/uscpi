@@ -142,6 +142,12 @@ func parseAndFilter(r io.Reader, keepSeries string) ([]Row, error) {
 		if err != nil {
 			return nil, fmt.Errorf("línea %d: year inválido %q: %w", lineNum, yearStr, err)
 		}
+
+		// Saltar filas con valores faltantes (representados como "-")
+		if valueStr == "-" {
+			continue
+		}
+
 		val, err := strconv.ParseFloat(valueStr, 64)
 		if err != nil {
 			return nil, fmt.Errorf("línea %d: value inválido %q: %w", lineNum, valueStr, err)
